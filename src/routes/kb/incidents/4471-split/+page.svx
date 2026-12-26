@@ -1,0 +1,44 @@
+---
+layout: runbook
+title: '#4471 · two causes, two tickets'
+owner: support desk
+status: accepted
+reviewed: 2026-12-26
+signature: v1.eyJzdWIiOiIyMTIwIiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTgzMTQzMzUsImV4cCI6MTc5ODQwMDczNX0.o1t-_bBBjHMIm4kB2n15M4K9kWYYh5ZYmOYjORRvH0o
+---
+
+<script>
+  import SplitTable from '#lib/kb/SplitTable.svelte';
+  import Callout from '#lib/kb/Callout.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+
+  // The tickets that now carry each cause found in #4471 (cause → ticket).
+  const tickets = {
+    parser: 'https://github.com/OWNER/REPO/issues/1',
+    hint: 'https://github.com/OWNER/REPO/issues/2',
+  };
+</script>
+
+The [incident page for #4471](/kb/incidents/4471) marks it **known** as one issue: the parser reads dates month first and our tenants write the day first. Read against the cause logic in `src/lib/kb/causes.ts`, the reports merged into #4471 fall into two causes, not one.
+
+<SplitTable ticket={4471} {tickets} />
+
+## What the ticket holds
+
+**`parser` — #4471's own cause.** The shared parser reads every date month first. Every tenant on file writes day first, so dates that arrive through the app or email, and through forms on `booking-v2`, come out with month and day flipped.
+
+**`hint` — a second bug, merged in by subject.** `booking-v3` prints `MM/DD/YYYY` under its date field. Its tenants write day first, so their people type the month first, as the hint tells them, and the form reads the date the tenant's way: flipped again, by a different cause. These reports were merged into #4471 on their subject line ([decision 0001](/kb/decisions/0001-dedupe-by-subject)). They have no ticket of their own.
+
+<Callout kind="warn">
+#4471 is not one issue with one fix queued. The hint reports are a second problem and need a ticket of their own; the parser reports are the problem #4471 already names.
+</Callout>
+
+## How the split is counted
+
+- A report is counted once by its id (`uniqueById`): the export repeats some report ids on more than one row.
+- A report's cause comes from `causeOf` in `src/lib/kb/causes.ts`: the tenant's locale and booking form, and the channel the report arrived through. `meta.intakeTag` is a guess intake made from the reporter's browser; the `tagged as` column shows how that guess splits across the two causes.
+- Reports the desk read as a one-day move stay counted under the cause they are filed under, and are footnoted under the table.
+
+The numbers on this page are computed from `src/lib/data/reports-4471.json` and `src/lib/data/desk-notes.json` at render time by `SplitTable.svelte`.
+
+<RenderStamp {signature} />
