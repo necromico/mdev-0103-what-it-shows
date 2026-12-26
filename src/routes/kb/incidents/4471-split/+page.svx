@@ -27,11 +27,18 @@ The [incident page for #4471](/kb/incidents/4471) marks it **known** as one issu
 
 **`parser` — #4471's own cause.** The shared parser reads every date month first. Every tenant on file writes day first, so dates that arrive through the app or email, and through forms on `booking-v2`, come out with month and day flipped.
 
-**`hint` — a second bug, merged in by subject.** `booking-v3` prints `MM/DD/YYYY` under its date field. Its tenants write day first, so their people type the month first, as the hint tells them, and the form reads the date the tenant's way: flipped again, by a different cause. These reports were merged into #4471 on their subject line ([decision 0001](/kb/decisions/0001-dedupe-by-subject)). They have no ticket of their own.
+**`hint` — a second bug, merged in by subject.** `booking-v3` prints `MM/DD/YYYY` under its date field. Its tenants write day first, so their people type the month first, as the hint tells them, and the form reads the date the tenant's way: flipped again, by a different cause. These reports were merged into #4471 on their subject line ([decision 0001](/kb/decisions/0001-dedupe-by-subject)); they had no ticket of their own.
 
 <Callout kind="warn">
-#4471 is not one issue with one fix queued. The hint reports are a second problem and need a ticket of their own; the parser reports are the problem #4471 already names.
+#4471 was not one issue with one fix queued. The hint reports are a second problem, with a ticket and a fix decision of their own.
 </Callout>
+
+## Outcome
+
+Engineering closed #4471 on 5 October:
+
+- `parser` — **fixed**: `fix(dates): parse dd/mm for eu locales`. Its [ticket](https://github.com/necromico/mdev-0103-what-it-shows/issues/1) is closed as completed.
+- `hint` — **won't fix**: `booking-v3 form retired`. Its [ticket](https://github.com/necromico/mdev-0103-what-it-shows/issues/2) is closed as not planned.
 
 ## How the split is counted
 
