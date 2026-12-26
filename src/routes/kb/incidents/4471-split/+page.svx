@@ -14,8 +14,8 @@ signature: v1.eyJzdWIiOiIyMTIwIiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYX
 
   // The tickets that now carry each cause found in #4471 (cause → ticket).
   const tickets = {
-    parser: 'https://github.com/OWNER/REPO/issues/1',
-    hint: 'https://github.com/OWNER/REPO/issues/2',
+    parser: 'https://github.com/necromico/mdev-0103-what-it-shows/issues/1',
+    hint: 'https://github.com/necromico/mdev-0103-what-it-shows/issues/2',
   };
 </script>
 
